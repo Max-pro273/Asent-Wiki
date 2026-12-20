@@ -37,8 +37,8 @@ export const site: SiteConfig = {
    * або повна («https://...»). Порожня адреса ховає кнопку.
    */
   links: [
-    { label: "Почати читати", href: "/docs/getting-started" },
-    { label: "GitHub", href: "https://github.com" },
+   // { label: "Почати читати", href: "/docs/getting-started" },
+   // { label: "GitHub", href: "https://github.com" },
   ],
   /** Мова сайту: атрибут lang і Open Graph. */
   lang: "uk",
