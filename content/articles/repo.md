@@ -1,4 +1,4 @@
 ---
 title: "Статті"
-order: 2
+order: 1
 ---
