@@ -19,7 +19,7 @@ export type SiteConfig = {
   links: SiteLink[];
   lang: string;
   locale: string;
-  labels: { home: string; empty: string };
+  labels: { іhome: string; empty: string };
   order: "newest" | "oldest";
 };
 
