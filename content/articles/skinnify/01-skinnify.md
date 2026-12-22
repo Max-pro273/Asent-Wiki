@@ -1,3 +1,7 @@
+---
+date: 2026-12-22
+---
+
 #Поєднання швидкості, універсальності, і простоти та зручності в один мод.
 
 ![Four players with different mod loaders stand by signs describing how to set the skin](https://cdn.modrinth.com/data/cached_images/85f57273abb0c3ec35030e24ecb7933dcbe0e591.png)
