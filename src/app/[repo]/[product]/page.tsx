@@ -18,7 +18,8 @@ export const dynamicParams = false;
 
 export const generateStaticParams = () =>
   getRepos().flatMap((r) =>
-    r.products.map((p) => ({ repo: r.slug, product: p.slug })),
+    // Продукт із кількох репозиторіїв має одну адресу: у своєму.
+    r.products.filter((p) => p.repo === r.slug).map((p) => ({ repo: r.slug, product: p.slug })),
   );
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -38,6 +39,7 @@ export default async function ProductPage({ params }: Props) {
   if (!found) notFound();
   const { repo, product } = found;
   const related = getRelated(product);
+  const sections = getRepos().filter((x) => product.sections.includes(x.slug));
   return (
     <PageTransition>
       <SiteHeader
@@ -46,7 +48,7 @@ export default async function ProductPage({ params }: Props) {
       />
       <div className="mx-auto max-w-6xl px-5 pb-24 max-lg:pb-44 sm:px-10">
         <div className="mt-2">
-          <ProductHeader product={product} />
+          <ProductHeader product={product} sections={sections} />
         </div>
 
         <div className="gap-x-16 lg:grid lg:grid-cols-[minmax(0,1fr)_14rem]">

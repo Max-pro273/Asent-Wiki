@@ -43,7 +43,7 @@ export default function Home() {
                   {products.length ? (
                     <div className="grid gap-8 sm:grid-cols-2">
                       {products.map((p) => (
-                        <ProductCard key={p.slug} product={p} />
+                        <ProductCard key={p.href} product={p} />
                       ))}
                     </div>
                   ) : (

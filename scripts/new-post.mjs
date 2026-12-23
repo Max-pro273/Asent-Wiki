@@ -41,6 +41,7 @@ status: active
 stack: []
 links: {}
 related: []
+sections: []
 draft: true
 ---
 `,

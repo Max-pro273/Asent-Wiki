@@ -25,7 +25,7 @@ const find = async (params: Props["params"]) => {
 export const dynamicParams = false;
 
 export const generateStaticParams = () =>
-  getRepos().flatMap((r) => r.products.flatMap((p) => p.posts.map((post) => ({ repo: r.slug, product: p.slug, post: post.id }))));
+  getRepos().flatMap((r) => r.products.filter((p) => p.repo === r.slug).flatMap((p) => p.posts.map((post) => ({ repo: r.slug, product: p.slug, post: post.id }))));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = await find(params);
