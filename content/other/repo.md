@@ -1,4 +1,4 @@
 ---
 title: "Інше"
-order: 4
+order: 6
 ---
