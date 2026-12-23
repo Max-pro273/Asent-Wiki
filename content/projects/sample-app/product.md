@@ -6,5 +6,5 @@ role: Розробка й дизайн
 status: Завершено
 cover: cover.svg
 sample: true
-sections: [docs]
+sections: []
 ---
