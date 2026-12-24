@@ -12,12 +12,4 @@ date: 2026-12-24
 
 * Нові моди: створення та впровадження власних модифікацій для урізноманітнення гри.
 
-## **Топ донатерів станом на 24.12.2026**
-* levi - 624,81
-* NinjaKonoxa - 350
-* Smicks - 300
-* bodshuzik - 288
-* noni - 100
-* LAYM - 30
-* zauber1wald - 20
-* Aniday - 2
+[Топ донатерів](https://max-pro273.github.io/Asent-Wiki/other/credits/#02-topdonations)
