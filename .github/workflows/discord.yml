@@ -4,7 +4,16 @@ on:
   push:
     branches: [main]
     paths: ["content/**/*.md"]
-
+  workflow_dispatch:
+    inputs:
+      commits:
+        description: "Хеші комітів через пробіл або кому"
+        required: true
+      dry:
+        description: "Лише показати JSON (без надсилання в Discord)"
+        type: boolean
+        default: false
+        
 permissions:
   contents: read
 
