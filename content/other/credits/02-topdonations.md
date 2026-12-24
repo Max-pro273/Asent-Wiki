@@ -2,7 +2,7 @@
 title: "Топ донатерів станом на 24.12.2026"
 date: 2026-12-24
 ---
-* levi - 624,81
+* levi - 625
 * NinjaKonoxa - 350
 * Smicks - 300
 * bodshuzik - 288
