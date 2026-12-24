@@ -1,6 +1,6 @@
 ---
-title: "Zonality"
-summary: "Геологія серверу"
+title: "Геологія"
+summary: ""
 date: 2026-12-24
 cover: "smalltopig.png"
 role: ""
