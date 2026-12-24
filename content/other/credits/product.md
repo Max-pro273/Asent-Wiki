@@ -2,7 +2,7 @@
 title: "Подяки"
 summary: "Подяки важливим в розвитку сервера людям."
 date: 2026-12-23
-cover: ""
+cover: "og.png"
 role: ""
 status: active
 links: {}
