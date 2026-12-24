@@ -33,9 +33,15 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci --omit=dev --ignore-scripts
-      - run: node scripts/notify-discord.mjs "$BEFORE" "$AFTER"
+      - run: |
+          for h in ${COMMITS//,/ }; do
+            npx -y tsx scripts/notify-discord.mjs "${h}^" "$h" ${DRY:+--dry}
+          done
+          [ -z "$COMMITS" ] && npx -y tsx scripts/notify-discord.mjs "$BEFORE" "$AFTER"
         env:
           BEFORE: ${{ github.event.before }}
           AFTER: ${{ github.sha }}
+          COMMITS: ${{ inputs.commits }}
+          DRY: ${{ inputs.dry && '1' || '' }}
           SITE_URL: ${{ vars.SITE_URL }}
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
