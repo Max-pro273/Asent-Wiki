@@ -4,7 +4,7 @@
 import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
-import matter from "gray-matter";
+import yaml from "js-yaml";
 import { plain } from "../src/lib/rich.ts";
 
 const args = process.argv.slice(2);
@@ -28,10 +28,20 @@ const cut = (s, n) => (s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s);
 
 /* ---------- що опубліковано в коміті ---------- */
 
+function parseMatter(raw) {
+  const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
+  if (!m) return { matter: "", data: {}, content: raw };
+  return {
+    matter: m[1],
+    data: yaml.load(m[1]) ?? {},
+    content: raw.slice(m[0].length),
+  };
+}
+
 /** Ті самі правила видимості, що й у src/lib/content.ts. Зразки (sample) не оголошуємо. */
 function published(rev) {
   const files = new Set(git("ls-tree", "-r", "-z", "--name-only", rev, "--", "content").split("\0").filter((f) => f.endsWith(".md")));
-  const read = (f) => matter(git("show", `${rev}:${f}`), {});
+  const read = (f) => parseMatter(git("show", `${rev}:${f}`));
   const posts = new Map();
   const products = new Map();
   for (const file of files) {
@@ -58,10 +68,10 @@ function renamed() {
 
 /* ---------- повідомлення ---------- */
 
+/** Заміна зелжності gray-matter на сирий yaml */
 function coverUrl(dir, value) {
   const ref = text(value).trim();
-  // Discord не показує SVG та AVIF.
-  if (/^https?:\/\//.test(ref)) return /\.(png|jpe?g|webp|gif)$/i.test(new URL(ref).pathname) ? ref : undefined;
+  if (/^https?:\/\//.test(ref)) return /\.(png|jpe?g|webp|gif|avif)$/i.test(new URL(ref).pathname) ? ref : undefined;
   if (!/\.(png|jpe?g|webp|gif)$/i.test(ref)) return undefined;
   const parts = path.posix.join(dir.slice("content/".length), ref).split("/");
   return `${siteUrl}/media/${parts.map(encodeURIComponent).join("/")}`;
