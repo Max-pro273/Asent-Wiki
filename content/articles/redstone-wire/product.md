@@ -7,4 +7,5 @@ role: ""
 status: active
 links: {}
 related: []
+sections: [custom-mods, fishki]
 ---
