@@ -2,7 +2,7 @@
 title: "Геологія серверу"
 summary: "Як працює геологія на сервері?"
 date: 2026-12-24
-cover: ""
+cover: "smalltopig.png"
 role: ""
 status: active
 links: {}
